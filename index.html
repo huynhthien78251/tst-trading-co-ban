@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Trading cơ bản TST</title>
+<meta name="description" content="Học trading cơ bản miễn phí cho người mới: đọc nến, xu hướng, vùng giá, vào lệnh, quản lý vốn và nhật ký giao dịch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trading cơ bản cho người mới | TST Financial Academy">
+<meta property="og:description" content="Sáu phương pháp nền tảng, có hình minh họa và câu hỏi. Học trên điện thoại, không cần tài khoản.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--mut:light-dark(#4d5462,#a9b0bd);--line:light-dark(#d5d9e0,#2c323d);--up:light-dark(#0b4f8a,#74b4ec);--dn:light-dark(#c1121f,#ff7680);--soft:light-dark(#e8f0f7,#17222e);--deep:light-dark(#0b4f8a,#0c3b66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-weight:600;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(29px,4.4vw,40px)}h3{font-size:19px;line-height:1.3}
+.w{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}
+button,input{font:inherit;color:inherit}button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+svg{display:block;width:100%}svg text{font:600 14px Literata,Georgia,serif}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;background:var(--dn);color:light-dark(#fff,#1a0507);text-decoration:none;font-weight:700;border-radius:4px}
+.note{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.top{padding-block:22px 34px}.brand{font-weight:700;margin-bottom:22px}
+.top .lead{max-width:60ch;margin-top:12px;color:var(--mut)}
+.lay{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lay button{min-height:44px;padding:6px 16px;background:none;border:1.5px solid var(--up);border-radius:4px;cursor:pointer;font-weight:600}
+.lay button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+#say{min-height:3.2em;margin-top:10px;max-width:64ch}
+</style>
+<header class="top w">
+<p class="brand">TST Financial Academy</p>
+<h1>Trading cơ bản cho người mới</h1>
+<p class="lead">Sáu phương pháp nền tảng, mỗi phương pháp một mục riêng. Bấm từng lớp để xem một biểu đồ được đọc như thế nào.</p>
+<div class="lay" id="lay"></div>
+<p id="say" aria-live="polite"></p>
+<svg id="hero" role="img" aria-label="Biểu đồ nến minh họa một xu hướng tăng"></svg>
+<p class="note">Biểu đồ minh họa, không phải giá thật của sản phẩm nào.</p>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--deep);color:#fff}
+nav div{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:13px 18px 13px 0;font-weight:600;font-size:16px}
+</style>
+<nav aria-label="Các phương pháp"><div class="w"><a href="#nen">Đọc nến</a><a href="#xu-huong">Xu hướng</a><a href="#vung-gia">Vùng giá</a><a href="#vao-lenh">Vào lệnh</a><a href="#quan-ly-von">Quản lý vốn</a><a href="#nhat-ky">Kiểm tra và nhật ký</a></div></nav>
+
+<style>
+section{padding-block:clamp(40px,6vw,72px);border-bottom:1px solid var(--line)}
+section>.w>p{max-width:66ch;margin-top:12px}
+.g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px 48px;margin-top:24px}
+.g ol,.g ul{padding-left:1.25em;display:grid;gap:8px;margin-top:8px}
+.g h3+p{margin-top:6px}.g .t{display:grid;gap:22px;align-content:start}
+.keep{background:var(--soft);padding:16px 18px;border-radius:4px}
+.bad h3{color:var(--dn)}
+.q{margin-top:28px;padding-top:20px;border-top:2px solid var(--ink)}
+.q .o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:12px}
+.q button{min-height:48px;padding:10px 14px;text-align:left;line-height:1.35;background:none;border:1.5px solid var(--line);border-radius:4px;cursor:pointer}
+.q button.y{border-color:var(--up);background:var(--soft);font-weight:700}.q button.n{border-color:var(--dn);color:var(--dn)}
+.q .a{margin-top:10px;max-width:66ch}
+figure{margin:0}figcaption{font-size:15px;color:var(--mut);margin-top:6px}
+@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section id="nen"><div class="w">
+<h2>Đọc nến: ai đang mạnh hơn</h2>
+<p>Mỗi cây nến tóm tắt một khoảng thời gian bằng bốn mức giá: mở cửa, cao nhất, thấp nhất, đóng cửa. Trên khung H1, một nến là một giờ.</p>
+<div class="g"><figure><svg id="f1" role="img" aria-label="Cấu tạo nến tăng và nến giảm"></svg><figcaption>Nến xanh: đóng cửa cao hơn mở cửa. Nến đỏ: đóng cửa thấp hơn mở cửa.</figcaption></figure>
+<div class="t"><div><h3>Cách đọc</h3><ol><li>Nhìn thân nến trước. Thân dài cho thấy một bên áp đảo, thân ngắn là hai bên giằng co.</li><li>Nhìn bóng nến. Bóng dưới dài nghĩa là giá từng bị đẩy xuống rồi được mua lên lại.</li><li>Chờ nến đóng cửa rồi mới kết luận.</li></ol></div>
+<div class="bad"><h3>Lỗi thường gặp</h3><p>Thấy một cây nến đẹp là vào lệnh ngay. Một nến đứng riêng nói rất ít, phải xem nó xuất hiện ở đâu.</p></div>
+<div class="keep"><h3>Ghi nhớ</h3><p>Vị trí của nến quan trọng hơn hình dáng của nến.</p></div></div></div>
+<div class="q"></div></div></section>
+
+<section id="xu-huong"><div class="w">
+<h2>Xu hướng: đi cùng chiều thị trường</h2>
+<p>Giá không đi thẳng mà đi thành từng nhịp. So sánh các đỉnh và đáy liên tiếp sẽ biết thị trường đang tăng, giảm hay đi ngang.</p>
+<div class="g"><figure><svg id="f2" role="img" aria-label="Xu hướng tăng với đỉnh và đáy cao dần"></svg><figcaption>Xu hướng tăng: đỉnh sau cao hơn đỉnh trước, đáy sau cao hơn đáy trước.</figcaption></figure>
+<div class="t"><div><h3>Cách xác định</h3><ol><li>Mở khung lớn trước, ví dụ H4 hoặc D1.</li><li>Đánh dấu hai đỉnh và hai đáy gần nhất.</li><li>Cả hai cùng cao dần là tăng, cùng thấp dần là giảm. Lẫn lộn thì coi là đi ngang.</li><li>Giá phá đáy gần nhất trong xu hướng tăng là dấu hiệu xu hướng đang yếu đi.</li></ol></div>
+<div class="bad"><h3>Lỗi thường gặp</h3><p>Bán chỉ vì thấy giá đã lên cao. Giá cao vẫn có thể lên tiếp khi cấu trúc tăng chưa bị phá.</p></div>
+<div class="keep"><h3>Ghi nhớ</h3><p>Không đọc ra xu hướng thì đứng ngoài. Đứng ngoài cũng là một quyết định.</p></div></div></div>
+<div class="q"></div></div></section>
+
+<section id="vung-gia"><div class="w">
+<h2>Hỗ trợ và kháng cự: nơi đáng chờ</h2>
+<p>Hỗ trợ là vùng giá từng giảm tới rồi bật lên. Kháng cự là vùng giá từng tăng tới rồi quay xuống. Khi kháng cự bị vượt qua, nó có thể đổi vai thành hỗ trợ.</p>
+<div class="g"><figure><svg id="f3" role="img" aria-label="Giá đi ngang giữa vùng hỗ trợ và kháng cự"></svg><figcaption>Giá chạm mỗi vùng vài lần. Vẽ thành một dải, vì giá hiếm khi quay đầu đúng một con số.</figcaption></figure>
+<div class="t"><div><h3>Cách vẽ</h3><ol><li>Tìm nơi giá quay đầu rõ ràng ít nhất hai lần.</li><li>Kẻ một dải bao phần lớn thân và bóng nến ở đó.</li><li>Chỉ giữ hai đến bốn vùng gần giá hiện tại nhất.</li></ol></div>
+<div class="bad"><h3>Lỗi thường gặp</h3><p>Nghĩ hỗ trợ chắc chắn sẽ giữ. Vùng nào cũng có thể bị phá, nên lệnh nào cũng cần điểm cắt lỗ.</p></div>
+<div class="keep"><h3>Ghi nhớ</h3><p>Vùng giá là nơi để chờ tín hiệu. Chạm vùng chưa phải là tín hiệu.</p></div></div></div>
+<div class="q"></div></div></section>
+
+<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px;margin-top:24px}.two+.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}</style>
+<section id="vao-lenh"><div class="w">
+<h2>Vào lệnh: chờ giá hồi về vùng</h2>
+<p>Cách này ghép ba mục trên: xác định xu hướng tăng, chờ giá lùi về hỗ trợ, rồi chờ nến xác nhận. Cùng một cách vào vẫn có lệnh thắng và lệnh thua.</p>
+<div class="two"><figure><svg id="f4" role="img" aria-label="Ví dụ lệnh chạm mục tiêu"></svg><figcaption><b>Lệnh thắng.</b> Vùng giữ được, giá chạm mục tiêu và lãi gấp 2 lần phần rủi ro.</figcaption></figure>
+<figure><svg id="f5" role="img" aria-label="Ví dụ lệnh chạm cắt lỗ"></svg><figcaption><b>Lệnh thua.</b> Vùng bị phá, lệnh đóng ở điểm cắt lỗ đã đặt trước.</figcaption></figure></div>
+<div class="g"><div><h3>Trình tự đặt lệnh mua</h3><ol><li>Xác nhận khung lớn đang tăng.</li><li>Đợi giá hồi về vùng hỗ trợ.</li><li>Đợi một nến tăng đóng cửa phía trên vùng.</li><li>Đặt cắt lỗ dưới vùng, có chừa khoảng cho giá dao động.</li><li>Đặt mục tiêu ít nhất gấp 2 lần khoảng cắt lỗ. Nếu phía trước có kháng cự chặn lại thì bỏ qua lệnh.</li></ol></div>
+<div class="t"><div class="bad"><h3>Lỗi thường gặp</h3><p>Dời điểm cắt lỗ ra xa khi giá đi ngược. Làm vậy, khoản lỗ nhỏ đã tính trước dễ thành khoản lỗ lớn.</p></div>
+<div class="keep"><h3>Ghi nhớ</h3><p>Biết điểm thoát trước khi biết điểm vào. Chưa có điểm cắt lỗ thì chưa có lệnh.</p></div></div></div>
+<div class="q"></div></div></section>
+
+<style>
+.bars{display:grid;gap:12px;margin-top:14px}.bars div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4em;gap:10px;align-items:center}
+.bars i{display:block;height:26px;background:var(--up)}.bars div:last-child i{background:var(--dn)}.bars b{text-align:right}
+.calc{background:var(--deep);color:#fff;padding:22px;border-radius:4px}
+.calc .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.calc label{font-size:15px;display:grid;gap:4px;align-content:end}.calc input{width:100%;min-height:46px;padding:8px 10px;border:0;border-radius:3px;background:#fff;color:#10131a}
+.calc :focus-visible{outline-color:#fff}
+#out{margin-top:16px}#out b{display:block;font-size:34px;line-height:1.15}
+.calc small{display:block;font-size:14px;margin-top:10px}
+</style>
+<section id="quan-ly-von"><div class="w">
+<h2>Quản lý vốn: sống sót qua chuỗi thua</h2>
+<p>Ai giao dịch cũng sẽ gặp chuỗi lệnh thua. Mức rủi ro mỗi lệnh quyết định sau chuỗi đó bạn còn lại bao nhiêu vốn.</p>
+<div class="g"><div class="t"><div><h3>Vốn còn lại sau 10 lệnh thua liên tiếp</h3><div class="bars" id="bars"></div><p class="note" style="margin-top:8px">Cột bên trái là mức rủi ro mỗi lệnh, tính trên số vốn còn lại.</p></div>
+<div><h3>Cách tính khối lượng</h3><ol><li>Chọn mức rủi ro nhỏ và cố định. Ví dụ ở đây dùng 1% vốn.</li><li>Đo khoảng cách từ giá vào đến giá cắt lỗ.</li><li>Lấy số tiền rủi ro chia cho khoảng cách đó.</li></ol></div></div>
+<div class="calc"><h3>Thử tính một lệnh</h3><div class="in">
+<label for="cv">Vốn (USD)<input id="cv" type="number" inputmode="decimal" min="0" step="any" value="1000"></label>
+<label for="cr">Rủi ro (%)<input id="cr" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></label>
+<label for="ce">Giá vào<input id="ce" type="number" inputmode="decimal" min="0" step="any" value="115.2"></label>
+<label for="cs">Giá cắt lỗ<input id="cs" type="number" inputmode="decimal" min="0" step="any" value="112.4"></label></div>
+<div id="out" aria-live="polite"></div>
+<small>Áp dụng cho sản phẩm định giá bằng USD, chưa gồm phí, spread và trượt giá. Quy đổi ra lot tùy quy định từng sàn.</small></div></div>
+<div class="g"><div class="bad"><h3>Lỗi thường gặp</h3><p>Tăng khối lượng để gỡ sau khi thua. Đây là lúc dễ quyết định sai nhất.</p></div>
+<div class="keep"><h3>Ghi nhớ</h3><p>Điểm cắt lỗ xa hơn thì khối lượng nhỏ lại. Số tiền rủi ro giữ nguyên.</p></div></div>
+<div class="q"></div></div></section>
+
+<style>
+.ck{display:grid;gap:2px;margin-top:10px}.ck label{display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{flex:none;width:22px;height:22px;accent-color:var(--up)}#ok{margin-top:12px;font-weight:700}
+</style>
+<section id="nhat-ky"><div class="w">
+<h2>Kiểm tra trước lệnh, ghi lại sau lệnh</h2>
+<p>Danh sách kiểm tra ngăn những lệnh vào theo cảm xúc. Nhật ký cho biết bạn đang sai lặp lại ở đâu.</p>
+<div class="g"><div><h3>Trước khi bấm lệnh</h3><div class="ck" id="ck"></div><p id="ok" aria-live="polite"></p></div>
+<div class="t"><div><h3>Nhật ký cần ghi</h3><ul><li>Ngày, sản phẩm, khung thời gian</li><li>Lý do vào lệnh, kèm ảnh biểu đồ</li><li>Giá vào, cắt lỗ, mục tiêu</li><li>Kết quả tính theo số lần rủi ro (R)</li><li>Có làm đúng kế hoạch không</li></ul></div>
+<div class="bad"><h3>Lỗi thường gặp</h3><p>Đánh giá phương pháp sau vài lệnh. Hãy tập trên tài khoản demo và xem lại sau khoảng 30 đến 50 lệnh.</p></div>
+<div class="keep"><h3>Ghi nhớ</h3><p>Lệnh thua đúng kế hoạch vẫn là lệnh tốt. Lệnh thắng do liều thì không.</p></div></div></div>
+<div class="q"></div></div></section>
+</main>
+
+<style>
+footer{background:var(--deep);color:#fff;padding-block:clamp(40px,6vw,72px)}
+footer .cta{background:#fff;color:#0b4f8a;font-size:18px}footer :focus-visible{outline-color:#fff}
+.num{font-size:clamp(34px,8vw,56px);font-weight:700;line-height:1.1;margin:18px 0}
+footer .b{display:flex;flex-wrap:wrap;gap:10px}footer button{min-height:48px;padding:8px 18px;background:none;border:1.5px solid #fff;border-radius:4px;color:#fff;cursor:pointer;font-weight:600}
+footer p{max-width:66ch}footer .r{margin-top:34px;padding-top:18px;border-top:1px solid #ffffff55;font-size:15px}
+</style>
+<footer id="lien-he"><div class="w">
+<h2>Còn chỗ chưa hiểu? Nhắn Zalo cho TST</h2>
+<p style="margin-top:12px">Hỏi về bài học, hoặc nhắn “Vào nhóm” để được mời vào nhóm cộng đồng.</p>
+<p class="num">0849 111 869</p>
+<div class="b"><a class="cta" href="https://zalo.me/0849111869" target="_blank" rel="noopener">Nhắn Zalo</a><button id="cp" type="button">Chép số Zalo</button></div>
+<p class="r">Nội dung chỉ để học tập, không phải khuyến nghị đầu tư và không cam kết lợi nhuận. Giao dịch có đòn bẩy có thể khiến bạn mất toàn bộ vốn. Không dùng tiền vay hoặc tiền sinh hoạt, và hãy tìm hiểu quy định pháp luật về sản phẩm trước khi tham gia.</p>
+</div></footer>
+
+<script>{
+const $=s=>document.querySelector(s),vi=(n,d=2)=>n.toLocaleString('vi-VN',{maximumFractionDigits:d});
+const mk=a=>a.slice(1).map((c,i)=>{const o=a[i],k=i+1;return[o,Math.max(o,c)+.3+(k*7%5)*.15,Math.min(o,c)-.3-(k*3%4)*.15,c]});
+// z: vùng [thấp,cao,từ,nhãn]; h: mức giá [giá,từ,nhãn,màu]; l: đường [i,p,i,p,màu]; t: chữ [i,giá,chữ,màu,dy,neo]
+const draw=(el,o)=>{const W=el.clientWidth;if(!W)return;const H=o.H(W),R=o.r??12,n=o.c.length,T=26,B=26;
+let hi=Math.max(...o.c.map(c=>c[1])),lo=Math.min(...o.c.map(c=>c[2]));for(const h of o.h||[]){hi=Math.max(hi,h[0]);lo=Math.min(lo,h[0])}
+const s=(W-R-8)/n,x=i=>8+s*(i+.5),y=p=>T+(hi-p)/(hi-lo)*(H-T-B),bw=Math.min(s*.62,o.bw||26);let g='';
+for(const z of o.z||[])g+=`<rect x="${x(z[2])-s/2}" y="${y(z[1])}" width="${W-R-x(z[2])+s/2}" height="${y(z[0])-y(z[1])}" fill="var(--up)" opacity=".2"/>`;
+o.c.forEach((c,i)=>{const u=c[3]>=c[0],k=`var(--${u?'up':'dn'})`,a=y(Math.max(c[0],c[3]));g+=`<path d="M${x(i)} ${y(c[1])}V${y(c[2])}" stroke="${k}" stroke-width="2"/><rect x="${x(i)-bw/2}" y="${a}" width="${bw}" height="${Math.max(2,y(Math.min(c[0],c[3]))-a)}" fill="${k}"/>`});
+for(const l of o.l||[])g+=`<path d="M${x(l[0])} ${y(l[1])}L${x(l[2])} ${y(l[3])}" stroke="var(--${l[4]})" stroke-width="2.5" fill="none"/>`;
+for(const h of o.h||[])g+=`<path d="M${x(h[1])} ${y(h[0])}H${W-R}" stroke="var(--${h[3]})" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-R+6}" y="${y(h[0])+5}" fill="var(--${h[3]})">${h[2]}</text>`;
+const tx=(X,Y,s,c,a)=>`<text x="${X}" y="${Y}" text-anchor="${a||'middle'}" fill="var(--${c})" stroke="var(--bg)" stroke-width="4" paint-order="stroke">${s}</text>`;
+for(const z of o.z||[])if(z[3])g+=tx(W-R-4,z[4]?y(z[1])-7:y(z[0])+18,z[3],'ink','end');
+for(const t of o.t||[])g+=tx(x(t[0]),y(t[1])+t[4],t[2],t[3],t[5]);
+el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.style.height=H+'px';el.innerHTML=g};
+
+const P=mk([100,102,104.5,106,108,107,105,104,106,109,111,114,113,111,109,108.2,110,113,116,118,117,115,113.6,115.2,118,121,123,125]);
+const swings=[[3,108.9,'Đỉnh',-8],[6,103.2,'Đáy',20],[10,114.6,'Đỉnh cao hơn',-8],[14,107.3,'Đáy cao hơn',20]].map(a=>[a[0],a[1],a[2],a[3]<0?'up':'dn',a[3]]);
+const L=[['Nến','Mỗi cây nến là một khoảng thời gian. Xanh là giá đóng cửa tăng, đỏ là giảm.',{}],
+['Xu hướng','Đỉnh và đáy đều cao dần, vậy thị trường đang tăng. Ưu tiên tìm lệnh mua.',{t:swings,l:[[6,104,14,108.2,'dn'],[14,108.2,21,113.6,'dn']]}],
+['Vùng giá','Đỉnh cũ bị vượt qua. Khi giá quay lại, vùng này đổi vai thành hỗ trợ.',{z:[[113,114.6,10,'Hỗ trợ']]}],
+['Vào lệnh','Nến tăng xác nhận tại vùng. Vào ở 115,2, cắt lỗ 112,4, mục tiêu 120,8: rủi ro 1 phần để tìm 2 phần.',{z:[[113,114.6,10,'']],r:84,h:[[120.8,22,'Mục tiêu','up'],[115.2,22,'Vào lệnh','ink'],[112.4,22,'Cắt lỗ','dn']]}]];
+let cur=3;const hero=()=>draw($('#hero'),{c:P,H:w=>Math.min(440,Math.max(290,w*.5)),...L[cur][2]});
+const setL=i=>{cur=i;$('#lay').innerHTML=L.map((l,j)=>`<button type="button" data-i="${j}" aria-pressed="${j==i}">${l[0]}</button>`).join('');$('#say').textContent=L[i][1];hero()};
+$('#lay').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setL(+b.dataset.i);$(`#lay [data-i="${b.dataset.i}"]`).focus()}});
+
+const base=[118,117,115,113.6],zn=[[113,114.6,0,'']];
+const F={f1:{c:[[3,9,1,7],[7,9,1,3]],bw:56,r:50,H:()=>320,t:[[0,9,'Cao nhất','ink',-8],[0,1,'Thấp nhất','ink',20],[1,9,'Cao nhất','ink',-8],[1,1,'Thấp nhất','ink',20],[0,7,'Đóng cửa','up',-8,'start'],[0,3,'Mở cửa','up',18,'start'],[1,7,'Mở cửa','dn',-8,'start'],[1,3,'Đóng cửa','dn',18,'start']].map(t=>t)},
+f2:{c:P.slice(0,20),H:()=>340,t:swings,l:[[3,108,10,114,'up'],[10,114,18,118,'up'],[6,104,14,108.2,'dn']]},
+f3:{c:mk([104,106,108.5,110,108,106,104,102.2,100.4,102,104.5,107,109.7,108,105.5,103,100.6,102.5,105,107]),H:()=>340,z:[[109.4,111,0,'Kháng cự',1],[99.2,101,0,'']],t:[[2,100.1,'Hỗ trợ','ink',5]]},
+f4:{c:mk([...base,115.2,117,119,121,122]),H:()=>300,r:84,z:zn,h:[[120.8,3,'Mục tiêu','up'],[115.2,3,'Vào lệnh','ink'],[112.4,3,'Cắt lỗ','dn']]},
+f5:{c:mk([...base,115.2,116.2,114.8,113.4,111.6]),H:()=>300,r:84,z:zn,h:[[120.8,3,'Mục tiêu','up'],[115.2,3,'Vào lệnh','ink'],[112.4,3,'Cắt lỗ','dn']]}};
+// nhãn thân nến đặt sang bên phải thân
+const all=()=>{hero();for(const k in F){const o=F[k];if(k=='f1'){const w=$('#f1').clientWidth,n=(w-58)/2,off=35/n;o.t=o.t.map((t,i)=>i>3?[(i<6?0:1)+off,t[1],t[2],t[3],5,'start']:t)}draw($('#'+k),o)}};
+const ro=new ResizeObserver(all);ro.observe($('#hero'));
+
+$('#bars').innerHTML=[1,2,5,10].map(r=>{const v=100*(1-r/100)**10;return`<div><span>${r}%/lệnh</span><i style="width:${v}%"></i><b>${vi(v,0)}%</b></div>`}).join('');
+const calc=()=>{const [v,r,e,s]=['cv','cr','ce','cs'].map(i=>parseFloat($('#'+i).value)),d=Math.abs(e-s),m=v*r/100;
+$('#out').innerHTML=v>0&&r>0&&r<=100&&e>0&&s>0&&d>0?`Khối lượng tối đa<b>${vi(m/d,4)} đơn vị</b>Giá trị lệnh khoảng ${vi(m/d*e)} USD. Nếu chạm cắt lỗ, bạn mất khoảng ${vi(m)} USD.`:'Nhập đủ bốn số lớn hơn 0. Giá vào và giá cắt lỗ phải khác nhau.'};
+for(const i of ['cv','cr','ce','cs'])$('#'+i).addEventListener('input',calc);calc();
+
+const C=['Tôi biết khung lớn đang tăng, giảm hay đi ngang','Giá đang ở vùng tôi đã vẽ từ trước','Nến xác nhận đã đóng cửa','Tôi đã có giá cắt lỗ và mục tiêu','Khối lượng đúng với mức rủi ro đã chọn','Tôi không vào lệnh để gỡ lỗ'];
+$('#ck').innerHTML=C.map((c,i)=>`<label for="k${i}"><input type="checkbox" id="k${i}">${c}</label>`).join('');
+const chk=()=>{const n=document.querySelectorAll('#ck :checked').length;$('#ok').textContent=n==C.length?'Đủ điều kiện theo kế hoạch. Kết quả vẫn có thể là thua.':`Còn ${C.length-n} điều chưa đạt, chưa vào lệnh.`};$('#ck').addEventListener('change',chk);chk();
+
+const Q=[['Nến có bóng dưới rất dài, thân nhỏ ở phía trên. Điều gì đã xảy ra?',['Giá chắc chắn sẽ tăng','Giá bị đẩy xuống rồi được mua lên lại','Không có ai giao dịch'],1,'Bóng dưới dài cho thấy lực mua đã kéo giá lên. Nó không bảo đảm giá sẽ tăng tiếp.'],
+['Đỉnh mới cao hơn đỉnh cũ, nhưng đáy mới thấp hơn đáy cũ. Nên kết luận gì?',['Xu hướng tăng','Xu hướng giảm','Chưa rõ xu hướng'],2,'Đỉnh và đáy chưa cùng một hướng, nên chờ cấu trúc rõ hơn.'],
+['Giá vừa chạm hỗ trợ. Nên làm gì?',['Chờ nến xác nhận đóng cửa','Mua ngay','Mua gấp đôi vì chắc thắng'],0,'Hỗ trợ có thể bị phá. Nến xác nhận giúp bạn tránh mua khi giá còn đang rơi.'],
+['Vào mua ở 50, cắt lỗ ở 48. Mục tiêu gấp 2 lần rủi ro là bao nhiêu?',['52','54','56'],1,'Rủi ro là 50 − 48 = 2. Gấp 2 lần là 4, nên mục tiêu là 54.'],
+['Vốn 2.000 USD, rủi ro 1%, khoảng cắt lỗ là 5 USD. Khối lượng tối đa?',['4 đơn vị','20 đơn vị','40 đơn vị'],0,'1% của 2.000 là 20 USD. Lấy 20 chia 5 được 4 đơn vị.'],
+['Bạn vào lệnh không có kế hoạch nhưng lại thắng. Ghi nhật ký thế nào?',['Lệnh tốt vì có lãi','Không cần ghi','Ghi là sai kế hoạch dù có lãi'],2,'Ghi đúng sự thật giúp bạn không biến may mắn thành thói quen.']];
+document.querySelectorAll('.q').forEach((el,i)=>{const q=Q[i];el.innerHTML=`<h3>${q[0]}</h3><div class="o">${q[1].map(o=>`<button type="button">${o}</button>`).join('')}</div><p class="a" aria-live="polite"></p>`;
+const b=[...el.querySelectorAll('button')];b.forEach((x,j)=>x.addEventListener('click',()=>{b.forEach((z,k)=>z.className=k==q[2]?'y':k==j?'n':'');el.querySelector('.a').textContent=(j==q[2]?'Đúng. ':'Chưa đúng. ')+q[3]}))});
+$('#cp').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('0849111869');b.textContent='Đã chép'}catch{b.textContent='Hãy giữ vào số để chép'}});
+setL(3);all();document.fonts?.ready.then(all);
+}</script></body></html>
